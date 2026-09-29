@@ -1,0 +1,24 @@
+onboarding = false
+
+[ui]
+show_agent_labels_on_pane_borders = true
+agent_panel_sort = "spaces"
+
+[ui.toast]
+delivery = "terminal"
+
+[theme]
+name = "rose-pine-dawn"
+auto_switch = true
+light_name = "rose-pine-dawn"
+dark_name = "rose-pine-moon"
+
+[keys]
+switch_tab = "prefix+1..9"
+switch_workspace = "prefix+shift+1..9"
+focus_agent = "prefix+ctrl+1..9"
+
+previous_workspace = "ctrl+shift+["
+next_workspace = "ctrl+shift+]"
+previous_tab = "prefix+p"
+next_tab = "ctrl+]"

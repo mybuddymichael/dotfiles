@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+
+export HOME=/Users/michael
+export PATH=/Users/michael/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin
+export CODEX_HOME=/Users/michael/.codex-personal
+
+LOG_PATH="/Users/michael/Library/Logs/codex-summarize-yesterday.out.log"
+ERR_PATH="/Users/michael/Library/Logs/codex-summarize-yesterday.err.log"
+MAX_LOG_BYTES=5242880
+
+rotate_log() {
+  path="$1"
+  if [ -f "$path" ] && [ "$(wc -c < "$path" | tr -d ' ')" -gt "$MAX_LOG_BYTES" ]; then
+    mv -f "$path" "$path.1"
+  fi
+}
+
+timestamp() {
+  date '+%Y-%m-%dT%H:%M:%S%z'
+}
+
+rotate_log "$LOG_PATH"
+rotate_log "$ERR_PATH"
+exec >> "$LOG_PATH" 2>> "$ERR_PATH"
+printf '[%s] starting codex summarize yesterday\n' "$(timestamp)"
+
+/opt/homebrew/bin/codex \
+  --ask-for-approval on-request \
+  exec \
+  --sandbox workspace-write \
+  --cd /Users/michael/files_synced_outside_of_icloud/journal \
+  --skip-git-repo-check \
+  "Use the summarize-day skill to summarize yesterday."
+
+printf '[%s] completed codex summarize yesterday\n' "$(timestamp)"
+
+exit 0

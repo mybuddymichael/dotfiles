@@ -1,12 +1,69 @@
-model = "gpt-5.5"
-model_reasoning_effort = "medium"
+model = "gpt-5.6-luna"
+model_reasoning_effort = "low"
 personality = "pragmatic"
 plan_mode_reasoning_effort = "high"
-approvals_reviewer = "user"
+approvals_reviewer = "auto_review"
 cli_auth_credentials_store = "file"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 8
 
 [projects."/Users/michael/dotfiles"]
 trust_level = "trusted"
 
+[projects."/Users/michael/files_synced_outside_of_icloud/ynab-dashboard"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud/18xx"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud/journal"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud/notes"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud/advanced-product-design"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud/advanced-18xx"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud/yg"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud/ynag"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud/AeroSpace"]
+trust_level = "trusted"
+
+[projects."/Users/michael/Downloads"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud/games"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud"]
+trust_level = "trusted"
+
 [tui]
-status_line = ["five-hour-limit", "model-with-reasoning", "current-dir", "context-remaining"]
+status_line = [
+  "model-with-reasoning",
+  "current-dir",
+  "context-remaining",
+  "run-state",
+]
+status_line_use_colors = true
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+"gpt-5.5" = 4
+"gpt-5.6-sol" = 4
+
+[features.multi_agent_v2]
+enabled = true
+expose_spawn_agent_model_overrides = true
+hide_spawn_agent_metadata = false
+tool_namespace = "agents"

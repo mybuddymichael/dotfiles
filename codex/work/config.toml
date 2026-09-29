@@ -1,15 +1,69 @@
-model = "gpt-5.5"
+model = "gpt-5.6-luna"
 model_reasoning_effort = "medium"
 personality = "pragmatic"
 plan_mode_reasoning_effort = "high"
-approvals_reviewer = "user"
+approvals_reviewer = "auto_review"
 cli_auth_credentials_store = "file"
+service_tier = "default"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 8
 
 [projects."/Users/michael/files_synced_outside_of_icloud/ds-wiki"]
 trust_level = "trusted"
 
 [tui]
-status_line = ["model-with-reasoning", "current-dir", "context-remaining"]
+status_line = [
+  "model-with-reasoning",
+  "current-dir",
+  "context-remaining",
+  "weekly-limit",
+]
+status_line_use_colors = true
 
 [tui.model_availability_nux]
-"gpt-5.5" = 1
+"gpt-5.5" = 4
+"gpt-5.6-sol" = 4
+
+[projects."/Users/michael/docusketch-repos/docusketch-frontend"]
+trust_level = "trusted"
+
+[projects."/Users/michael/files_synced_outside_of_icloud/advanced-product-design"]
+trust_level = "trusted"
+
+[projects."/Users/michael/docusketch-repos/docusketch-design-system"]
+trust_level = "trusted"
+
+[projects."/Users/michael/docusketch-repos/docusketch-context"]
+trust_level = "trusted"
+
+[projects."/Users/michael/docusketch-repos/michaels-misc-ds-web-stuff"]
+trust_level = "trusted"
+
+[projects."/Users/michael/docusketch-repos/michaels-ds-prototypes"]
+trust_level = "trusted"
+
+[projects."/Users/michael/docusketch-repos/docusketch-mobile"]
+trust_level = "trusted"
+
+[projects."/Users/michael/docusketch-repos/instant-sketch-360-algebrax"]
+trust_level = "trusted"
+
+[plugins."google-drive@openai-curated"]
+enabled = true
+
+[marketplaces.paper]
+last_updated = "2026-08-27T03:24:15Z"
+last_revision = "c3c2c3e1a7cee49c3a3e210b57ea6b44f9e3d022"
+source_type = "git"
+source = "https://github.com/paper-design/agent-plugins.git"
+
+[mcp_servers.figma]
+url = "https://mcp.figma.com/mcp"
+
+[features.multi_agent_v2]
+enabled = true
+expose_spawn_agent_model_overrides = true
+hide_spawn_agent_metadata = false
+tool_namespace = "agents"

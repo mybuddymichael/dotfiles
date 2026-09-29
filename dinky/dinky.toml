@@ -1,0 +1,154 @@
+#:schema https://dinky.rodeo/schemas/dinky.json
+# Translated from ~/.aerospace.toml. Every key: https://dinky.rodeo/configuration/
+#
+# dinky workspaces are numbered native Spaces, not names, so AeroSpace's letter
+# workspaces map to numbers but keep their keys:
+#   1-6 = 1-6   q=7  w=8  e=9   d=10  f=11  s=12   u=13  i=14  o=15
+
+start-at-login = false
+workspaces = 15
+default-layout = 'tiles'
+follow-app-activation = true
+
+[accordion]
+padding = 48                    # was accordion-padding
+orientation = 'auto'
+
+[gaps]                          # non-Dell values; the Dell gets its own below
+inner = 16
+outer = 12
+
+[display.dell]
+gaps = { inner = 24, outer = 16 }
+
+# AeroSpace: q/w/e/6 on DeskPad, u/i/o on the built-in display, the rest on main.
+# A workspace whose display isn't connected lives on the main display.
+[workspace-to-display]
+6 = 'DeskPad'
+7 = 'DeskPad'
+8 = 'DeskPad'
+9 = 'DeskPad'
+13 = 'built-in'
+14 = 'built-in'
+15 = 'built-in'
+
+# Replaces JankyBorders (rose pine gold, inactive hidden). dinky has no gradients.
+[borders]
+enabled = true
+width = 6
+active-color = '#f6c177dd'
+inactive-color = '#ffffff00'
+
+[focus-follows-mouse]
+enabled = false
+
+[[rules]]
+app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[rules]]
+app-id = 'com.microsoft.VSCode'
+run = 'move-window-to-workspace 3'
+
+[[rules]]
+title = 'shared content'
+run = 'move-window-to-workspace 4'
+
+[[rules]]
+app-name = 'Factorio'
+run = ['layout floating', 'move-window-to-workspace 4']
+
+[[rules]]
+app-name = 'Fusion'
+run = ['layout floating', 'move-window-to-workspace 4']
+
+[[rules]]
+app-id = 'com.figma.Desktop'
+run = 'move-window-to-workspace 11'
+
+[[rules]]
+app-id = 'com.apple.Safari.WebApp.2119B734-B99E-4375-BF30-82C0A4F8776B' # Focusmate
+run = 'move-window-to-workspace 14'
+
+[[rules]]
+app-id = 'com.obsproject.obs-studio'
+run = 'move-window-to-workspace 4'
+
+[mode.main]
+alt-slash = 'layout tiles horizontal vertical'
+alt-comma = 'layout accordion horizontal vertical'
+alt-shift-enter = 'fullscreen'
+alt-shift-backspace = 'balance-sizes'
+
+alt-ctrl-h = 'workspace prev'
+alt-ctrl-l = 'workspace next'
+
+alt-h = 'focus left'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-l = 'focus right'
+
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-q = 'workspace 7'
+alt-w = 'workspace 8'
+alt-e = 'workspace 9'
+alt-d = 'workspace 10'
+alt-f = 'workspace 11'
+alt-s = 'workspace 12'
+alt-u = 'workspace 13'
+alt-i = 'workspace 14'
+alt-o = 'workspace 15'
+
+alt-shift-1 = 'move-window-to-workspace 1 --follow'
+alt-shift-2 = 'move-window-to-workspace 2 --follow'
+alt-shift-3 = 'move-window-to-workspace 3 --follow'
+alt-shift-4 = 'move-window-to-workspace 4 --follow'
+alt-shift-5 = 'move-window-to-workspace 5 --follow'
+alt-shift-6 = 'move-window-to-workspace 6 --follow'
+alt-shift-q = 'move-window-to-workspace 7 --follow'
+alt-shift-w = 'move-window-to-workspace 8 --follow'
+alt-shift-e = 'move-window-to-workspace 9 --follow'
+alt-shift-d = 'move-window-to-workspace 10 --follow'
+alt-shift-f = 'move-window-to-workspace 11 --follow'
+alt-shift-s = 'move-window-to-workspace 12 --follow'
+alt-shift-u = 'move-window-to-workspace 13 --follow'
+alt-shift-i = 'move-window-to-workspace 14 --follow'
+alt-shift-o = 'move-window-to-workspace 15 --follow'
+
+# AeroSpace moved the whole workspace; dinky can only move the window.
+alt-shift-tab = 'move-window-to-display next --follow'
+
+alt-shift-semicolon = 'mode service'
+alt-enter = 'mode resize'
+
+[mode.service]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+b = ['balance-sizes', 'mode main']
+f = ['layout floating tiling', 'mode main']
+alt-shift-h = ['join-with left', 'mode main']
+alt-shift-j = ['join-with down', 'mode main']
+alt-shift-k = ['join-with up', 'mode main']
+alt-shift-l = ['join-with right', 'mode main']
+
+[mode.resize]
+h = 'resize smart -70'
+j = 'resize smart -20'
+k = 'resize smart +20'
+l = 'resize smart +70'
+shift-h = 'resize smart -210'
+shift-j = 'resize smart -60'
+shift-k = 'resize smart +60'
+shift-l = 'resize smart +210'
+esc = 'mode main'
+enter = 'mode main'

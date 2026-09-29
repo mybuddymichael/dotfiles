@@ -5,8 +5,6 @@ end)
 
 require("mouse_four_five")
 
-ThemeManager = hs.loadSpoon("ThemeManager")
-ThemeManager:start()
 
 -- hs.logger.defaultLogLevel = "debug"
 -- hs.window.animationDuration = 0
