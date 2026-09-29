@@ -46,3 +46,17 @@ pi/agent/trust.json
 .config/jj/repos
 jj/repos
 .config/gh/hosts.yml
+
+# Amp synced skills cache
+agents/skills/synced/
+
+# Claude runtime state written by the app
+claude/.last-*
+claude/*.bak
+claude/*.signature*.json
+claude/*.stamp.json
+claude/*.synced-at
+claude/policy-limits.json
+claude/remote-settings*
+claude/session-env/
+claude/state/
