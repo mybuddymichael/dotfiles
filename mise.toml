@@ -2,34 +2,32 @@
 dotfiles.root = "."
 
 [dotfiles]
-"~/.config/mise/config.toml" = { source = "mise/config.toml", mode = "symlink" }
-"~/.config/git" = { source = "git", mode = "symlink" }
-"~/.config/jj" = { source = "jj", mode = "symlink" }
-"~/.config/fish" = { source = "fish", mode = "symlink" }
-"~/.config/ghostty" = { source = "ghostty", mode = "symlink" }
-"~/.config/atuin/config.toml" = { source = "atuin/config.toml", mode = "symlink" }
-"~/.config/btop" = { source = "btop", mode = "symlink-each" }
-"~/.pi" = { source = "pi", mode = "symlink" }
-"~/.hammerspoon" = { source = "hammerspoon", mode = "symlink" }
-"~/.aerospace.toml" = { source = "aerospace/aerospace.toml", mode = "symlink" }
-"~/.aerospace-debug.toml" = { source = "aerospace/aerospace-debug.toml", mode = "symlink" }
 "~/.agents" = { source = "agents", mode = "symlink" }
+"~/.claude" = { source = "claude", mode = "symlink" }
+"~/.claude-work/CLAUDE.md" = { source = "agents/AGENTS.md", mode = "symlink" }
+"~/.codex-personal/AGENTS.md" = { source = "agents/AGENTS.md", mode = "symlink" }
+"~/.codex-personal/config.toml" = { source = "codex/personal/config.toml", mode = "symlink" }
+"~/.codex-work/AGENTS.md" = { source = "agents/AGENTS.md", mode = "symlink" }
+"~/.codex-work/config.toml" = { source = "codex/work/config.toml", mode = "symlink" }
+"~/.config/amp/settings.json" = { source = "amp/settings.json", mode = "symlink" }
+"~/.config/atuin/config.toml" = { source = "atuin/config.toml", mode = "symlink" }
 "~/.config/borders" = { source = "borders", mode = "symlink" }
+"~/.config/btop" = { source = "btop", mode = "symlink-each" }
+"~/.config/dinky/dinky.toml" = { source = "dinky/dinky.toml", mode = "symlink" }
+"~/.config/fish" = { source = "fish", mode = "symlink" }
+"~/.config/gh/config.yml" = { source = "gh/config.yml", mode = "symlink" }
+"~/.config/git" = { source = "git", mode = "symlink" }
+"~/.config/herdr/config.toml" = { source = "herdr/config.toml", mode = "symlink" }
+"~/.config/hunk/config.toml" = { source = "hunk/config.toml", mode = "symlink" }
+"~/.config/jj" = { source = "jj", mode = "symlink" }
 "~/.config/jjui" = { source = "jjui", mode = "symlink" }
-"~/.config/starship.toml" = { source = "starship.toml", mode = "symlink" }
+"~/.config/mcp" = { source = "mcp", mode = "symlink-each" }
+"~/.config/mise/config.toml" = { source = "mise/config.toml", mode = "symlink" }
 "~/.config/nvim" = { source = "nvim", mode = "symlink" }
 "~/.config/rift/config.toml" = { source = "rift/config.toml", mode = "symlink" }
-"~/.config/opencode" = { source = "opencode", mode = "symlink" }
-"~/.config/gh/config.yml" = { source = "gh/config.yml", mode = "symlink" }
-"~/.config/amp/settings.json" = { source = "amp/settings.json", mode = "symlink" }
-"~/.config/hunk/config.toml" = { source = "hunk/config.toml", mode = "symlink" }
+"~/.config/starship.toml" = { source = "starship.toml", mode = "symlink" }
 "~/.config/tide/config" = { source = "tide/config", mode = "symlink" }
-"~/.config/confetti.scpt" = { source = "confetti/confetti.scpt", mode = "symlink" }
-"~/.claude" = { source = "claude", mode = "symlink" }
-"~/.codex-personal/config.toml" = { source = "codex/personal/config.toml", mode = "symlink" }
-"~/.codex-work/config.toml" = { source = "codex/work/config.toml", mode = "symlink" }
-"~/.codex-personal/AGENTS.md" = { source = "codex/AGENTS.md", mode = "symlink" }
-"~/.codex-work/AGENTS.md" = { source = "codex/AGENTS.md", mode = "symlink" }
+"~/.hammerspoon" = { source = "hammerspoon", mode = "symlink" }
 
 [bootstrap.brew.taps]
 "felixkratz/formulae" = "latest"
@@ -112,14 +110,6 @@ keep_alive = true
 environment = { PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin" }
 stdout_path = "/opt/homebrew/var/log/borders/borders.out.log"
 stderr_path = "/opt/homebrew/var/log/borders/borders.err.log"
-
-[bootstrap.macos.launchd.agents.import-monologue-journal-notes]
-program = "/Users/michael/dotfiles/bin/import-monologue-journal-notes"
-run_at_load = true
-start_interval = 900
-environment = { HOME = "/Users/michael", PATH = "/Users/michael/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin" }
-stdout_path = "/Users/michael/Library/Logs/import-monologue-journal-notes.out.log"
-stderr_path = "/Users/michael/Library/Logs/import-monologue-journal-notes.err.log"
 
 [bootstrap.hooks.final]
 run = "launchctl bootout gui/$(id -u) /Users/michael/Library/LaunchAgents/homebrew.mxcl.borders.plist 2>/dev/null || true; rm -f /Users/michael/Library/LaunchAgents/homebrew.mxcl.borders.plist"

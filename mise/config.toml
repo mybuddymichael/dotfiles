@@ -1,5 +1,4 @@
 [tools]
-atuin = "latest"
 bat = "latest"
 bun = "latest"
 deno = "latest"
@@ -10,21 +9,20 @@ fzf = "latest"
 gh = "latest"
 git-cliff = "latest"
 go = "latest"
+herdr = "latest"
 jj = "latest"
 jjui = "latest"
 neovim = "latest"
 node = "latest"
-"npm:@earendil-works/pi-coding-agent" = "latest"
 "npm:@tobilu/qmd" = "latest"
-opencode = "latest"
 oxipng = "latest"
 pnpm = "latest"
 ripgrep = "latest"
 starship = "latest"
+usage = "latest"
 uv = "0.11.2"
 watchexec = "latest"
 yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
-zoxide = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
