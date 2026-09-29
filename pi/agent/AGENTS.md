@@ -1,5 +1,0 @@
-- Prefer rg over grep.
-- Always use `uv run python` when running quick ad hoc Python scripts. Don't use `python` bare.
-- For version control, always use `jj` instead of `git`.
-- When committing, use the same format as recent existing commits in that project.
-- When looking at a GitHub project, use `gh api`.

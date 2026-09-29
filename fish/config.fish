@@ -48,7 +48,6 @@ abbr -a jjs jj status
 abbr -a jjc jj commit
 abbr -a n nvim
 abbr -a bxb bunx --bun
-abbr -a oc opencode
 abbr -a pcx env CODEX_HOME=$HOME/.codex-personal codex
 abbr -a wcx env CODEX_HOME=$HOME/.codex-work codex
 abbr -a c4h codex --model gpt-5.4 -c 'model_reasoning_effort="high"'
@@ -62,18 +61,11 @@ abbr -a wc env CLAUDE_CONFIG_DIR=$HOME/.claude-work claude
 abbr -a wch env CLAUDE_CONFIG_DIR=$HOME/.claude-work claude --model haiku
 abbr -a wcs env CLAUDE_CONFIG_DIR=$HOME/.claude-work claude --model sonnet
 abbr -a wco env CLAUDE_CONFIG_DIR=$HOME/.claude-work claude --model opus
-abbr -a wo env OPENCODE_CONFIG_DIR=$HOME/.config/opencode-work opencode
 abbr -a me mise exec --
-abbr -a mepi mise exec node@24 -- pi
 abbr -a amr amp -m rush
 abbr -a ams amp -m smart
 abbr -a amd amp -m deep
 abbr -a amb amp -m bombadil
-abbr -a wpi mise exec node@24 -- nono run --allow-cwd --profile pi --trust-proxy-ca -- env PI_CODING_AGENT_DIR="$HOME/.pi-work/agent" pi --models openai-codex/gpt-5.5:medium
-abbr -a wpi-unsafe mise exec node@24 -- env PI_CODING_AGENT_DIR="$HOME/.pi-work/agent" pi --models openai-codex/gpt-5.5:medium
-abbr -a ppi mise exec node@24 -- nono run --allow-cwd --profile pi --trust-proxy-ca -- pi --models openai-codex/gpt-5.5:medium
-abbr -a ppi-unsafe mise exec node@24 -- pi --models openai-codex/gpt-5.5:medium
-abbr -a opi mise exec node@24 -- pi --models opencode-go/glm-5.1,opencode-go/kimi-k2.5
 
 # Colors.
 
