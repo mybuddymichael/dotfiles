@@ -1,0 +1,215 @@
+# Initial AeroSpace migration, based on ~/.aerospace.toml (2026-10-15).
+# This file does not install a login service or start Rift.
+# Stop AeroSpace before running Rift: the shortcuts intentionally overlap.
+#
+# Workspaces are global, like AeroSpace: each lives on one display, pinned by
+# workspace_rules below (6/q/w/e on DeskPad, u/i/o on the built-in display).
+
+[settings]
+animate = false
+default_disable = false
+focus_follows_mouse = false
+mouse_follows_focus = false
+mouse_hides_on_focus = false
+hot_reload = true
+run_on_start = []
+
+[settings.layout]
+mode = "traditional"
+window_insertion_point = "next_to_selection"
+
+[settings.layout.traditional]
+equalize_nodes = true
+
+[settings.layout.stack]
+stack_offset = 48.0
+default_orientation = "same"   # alt-comma keeps the windows' direction, like AeroSpace
+
+[settings.layout.scrolling]
+focus_navigation_style = "anchored"
+
+[settings.layout.gaps.outer]
+top = 12
+left = 12
+bottom = 12
+right = 12
+
+[settings.layout.gaps.inner]
+horizontal = 16
+vertical = 16
+
+# External displays were not connected when this file was written.
+# Rift needs UUIDs, not AeroSpace's monitor-name patterns. Once connected,
+# replace the placeholders and uncomment the applicable sections.
+# Dell: outer 16, inner 24; DeskPad: top 16, other gaps inherit the above.
+# [settings.layout.gaps.per_display."DELL-DISPLAY-UUID".outer]
+# top = 16
+# left = 16
+# bottom = 16
+# right = 16
+# [settings.layout.gaps.per_display."DELL-DISPLAY-UUID".inner]
+# horizontal = 24
+# vertical = 24
+# [settings.layout.gaps.per_display."DESKPAD-DISPLAY-UUID".outer]
+# top = 16
+# left = 12
+# bottom = 12
+# right = 12
+# The AeroSpace `pad` fish function still targets AeroSpace, not these gaps.
+
+[settings.ui.stack_line]
+# Use accordion-style exposed window edges without Rift's additional tab bar.
+enabled = true
+spacing = 12.0
+thickness = 36.0
+horiz_placement = "top"
+
+[settings.ui.menu_bar]
+enabled = true
+show_empty = false
+display_style = "label"    # workspace names (1, q, u…); "layout" draws previews
+active_label = "name"
+show_fullscreen_indicator = true
+
+[settings.ui.mission_control]
+enabled = false
+
+[settings.gestures]
+enabled = false
+
+[settings.drag_drop]
+# Do not introduce Rift's default Fn-drag gestures during migration.
+enabled = false
+
+[virtual_workspaces]
+mode = "global"
+enabled = true
+default_workspace_count = 15
+default_workspace = 0
+workspace_names = ["1", "2", "3", "4", "5", "6", "q", "w", "e", "d", "f", "s", "u", "i", "o"]
+auto_assign_windows = true
+preserve_focus_per_workspace = true
+workspace_auto_back_and_forth = false
+prevent_wrapping = false
+reapply_app_rules_on_title_change = false
+# Unpinned workspaces, and pinned ones whose display is absent, use normal placement.
+workspace_rules = [
+    { workspace = "6", display = "DeskPad" },
+    { workspace = "q", display = "DeskPad" },
+    { workspace = "w", display = "DeskPad" },
+    { workspace = "e", display = "DeskPad" },
+    { workspace = "s", display = "BenQ MA270S" },
+    { workspace = "u", display = "builtin" },
+    { workspace = "i", display = "builtin" },
+    { workspace = "o", display = "builtin" },
+]
+app_rules = [
+    # Preserve AeroSpace's rule order: equally specific matches use the first rule.
+    # CleanShot's capture overlays, previews and pinned shots: never manage them.
+    { app_id = "pl.maketheweb.cleanshotx", manage = false },
+    { app_id = "com.zeitalabs.jottleai", manage = false },   # Monologue
+    { app_id = "com.microsoft.VSCode", workspace = "3" },
+    { title_regex = "shared content", workspace = "4" },
+    { app_name = "Factorio", workspace = "4", floating = true },
+    { app_name = "Fusion", workspace = "4", floating = true },
+    { app_id = "com.figma.Desktop", workspace = "f" },
+    { app_id = "com.apple.Safari.WebApp.2119B734-B99E-4375-BF30-82C0A4F8776B", workspace = "i" },
+    { app_id = "com.obsproject.obs-studio", workspace = "4" },
+]
+
+[keys]
+# Consume Command-Option-H without hiding other apps.
+"Meta + Alt + H" = { exec = ["/usr/bin/true"] }
+
+"Alt + H" = { move_focus = "left" }
+"Alt + J" = { move_focus = "down" }
+"Alt + K" = { move_focus = "up" }
+"Alt + L" = { move_focus = "right" }
+"Alt + Shift + H" = { move_node = "left" }
+"Alt + Shift + J" = { move_node = "down" }
+"Alt + Shift + K" = { move_node = "up" }
+"Alt + Shift + L" = { move_node = "right" }
+
+# Closest native equivalents; not AeroSpace's multi-state layout cycles.
+# Slash changes the current container orientation (it does not unstack it).
+# Comma toggles stacking; repeated presses toggle it off, not its orientation.
+"Alt + Slash" = "toggle_orientation"
+"Alt + Comma" = "toggle_stack"
+"Alt + Shift + Enter" = "toggle_fullscreen"
+"Alt + Shift + Backspace" = "balance"
+
+# true = skip empty workspaces
+"Alt + Ctrl + H" = { prev_workspace = true }
+"Alt + Ctrl + L" = { next_workspace = true }
+
+# Rift indices are ZERO-based; labels and shortcuts still match AeroSpace.
+"Alt + 1" = { switch_to_workspace = 0 }
+"Alt + 2" = { switch_to_workspace = 1 }
+"Alt + 3" = { switch_to_workspace = 2 }
+"Alt + 4" = { switch_to_workspace = 3 }
+"Alt + 5" = { switch_to_workspace = 4 }
+"Alt + 6" = { switch_to_workspace = 5 }
+"Alt + Q" = { switch_to_workspace = 6 }
+"Alt + W" = { switch_to_workspace = 7 }
+"Alt + E" = { switch_to_workspace = 8 }
+"Alt + D" = { switch_to_workspace = 9 }
+"Alt + F" = { switch_to_workspace = 10 }
+"Alt + S" = { switch_to_workspace = 11 }
+"Alt + U" = { switch_to_workspace = 12 }
+"Alt + I" = { switch_to_workspace = 13 }
+"Alt + O" = { switch_to_workspace = 14 }
+
+"Alt + Shift + 1" = { move_window_to_workspace = { workspace = 0, follow = true } }
+"Alt + Shift + 2" = { move_window_to_workspace = { workspace = 1, follow = true } }
+"Alt + Shift + 3" = { move_window_to_workspace = { workspace = 2, follow = true } }
+"Alt + Shift + 4" = { move_window_to_workspace = { workspace = 3, follow = true } }
+"Alt + Shift + 5" = { move_window_to_workspace = { workspace = 4, follow = true } }
+"Alt + Shift + 6" = { move_window_to_workspace = { workspace = 5, follow = true } }
+"Alt + Shift + Q" = { move_window_to_workspace = { workspace = 6, follow = true } }
+"Alt + Shift + W" = { move_window_to_workspace = { workspace = 7, follow = true } }
+"Alt + Shift + E" = { move_window_to_workspace = { workspace = 8, follow = true } }
+"Alt + Shift + D" = { move_window_to_workspace = { workspace = 9, follow = true } }
+"Alt + Shift + F" = { move_window_to_workspace = { workspace = 10, follow = true } }
+"Alt + Shift + S" = { move_window_to_workspace = { workspace = 11, follow = true } }
+"Alt + Shift + U" = { move_window_to_workspace = { workspace = 12, follow = true } }
+"Alt + Shift + I" = { move_window_to_workspace = { workspace = 13, follow = true } }
+"Alt + Shift + O" = { move_window_to_workspace = { workspace = 14, follow = true } }
+
+# Moves the whole workspace to the next display, wrapping, like AeroSpace.
+"Alt + Shift + Tab" = { move_workspace_to_display = { selector = "right", wrap_around = true } }
+
+"Alt + Shift + Semicolon" = { binding_mode = "service" }
+"Alt + Enter" = { binding_mode = "resize" }
+
+[binding_modes.service]
+# Each action returns to the default mode, as in AeroSpace.
+"Escape" = ["reload_config", { binding_mode = "default" }]
+"Enter" = { binding_mode = "default" }
+"B" = ["balance", { binding_mode = "default" }]
+# Reset the tree: rebuilding through another layout starts traditional from scratch.
+"R" = [
+    { set_workspace_layout = { mode = "stack" } },
+    { set_workspace_layout = { mode = "traditional" } },
+    { binding_mode = "default" },
+]
+"F" = ["toggle_window_floating", { binding_mode = "default" }]
+"Alt + Shift + H" = [{ join_window = "left" }, { binding_mode = "default" }]
+"Alt + Shift + J" = [{ join_window = "down" }, { binding_mode = "default" }]
+"Alt + Shift + K" = [{ join_window = "up" }, { binding_mode = "default" }]
+"Alt + Shift + L" = [{ join_window = "right" }, { binding_mode = "default" }]
+# N (close all others) has no Rift equivalent.
+
+[binding_modes.resize]
+# Rift smart resizing uses +/-0.05 normalized steps, not pixel amounts.
+# All directions select the nearest applicable split. Shift is an alias,
+# not AeroSpace's 3x step; custom amounts in Rift only resize horizontally.
+"H" = { resize_window_shrink = "smart" }
+"J" = { resize_window_shrink = "smart" }
+"K" = { resize_window_grow = "smart" }
+"L" = { resize_window_grow = "smart" }
+"Shift + H" = { resize_window_shrink = "smart" }
+"Shift + J" = { resize_window_shrink = "smart" }
+"Shift + K" = { resize_window_grow = "smart" }
+"Shift + L" = { resize_window_grow = "smart" }
+"Escape" = { binding_mode = "default" }
+"Enter" = { binding_mode = "default" }
