@@ -3,7 +3,8 @@
 # Stop AeroSpace before running Rift: the shortcuts intentionally overlap.
 #
 # Workspaces are global, like AeroSpace: each lives on one display, pinned by
-# workspace_rules below (6/q/w/e on DeskPad, u/i/o on the built-in display).
+# workspace_rules below (u/i/o on the built-in display, the rest on the BenQ;
+# 6/q/w/e prefer DeskPad when it is running).
 
 [settings]
 animate = false
@@ -94,10 +95,17 @@ prevent_wrapping = false
 reapply_app_rules_on_title_change = false
 # Unpinned workspaces, and pinned ones whose display is absent, use normal placement.
 workspace_rules = [
-    { workspace = "6", display = "DeskPad" },
-    { workspace = "q", display = "DeskPad" },
-    { workspace = "w", display = "DeskPad" },
-    { workspace = "e", display = "DeskPad" },
+    { workspace = "1", display = "BenQ MA270S" },
+    { workspace = "2", display = "BenQ MA270S" },
+    { workspace = "3", display = "BenQ MA270S" },
+    { workspace = "4", display = "BenQ MA270S" },
+    { workspace = "5", display = "BenQ MA270S" },
+    { workspace = "6", display = ["DeskPad", "BenQ MA270S"] },
+    { workspace = "q", display = ["DeskPad", "BenQ MA270S"] },
+    { workspace = "w", display = ["DeskPad", "BenQ MA270S"] },
+    { workspace = "e", display = ["DeskPad", "BenQ MA270S"] },
+    { workspace = "d", display = "BenQ MA270S" },
+    { workspace = "f", display = "BenQ MA270S" },
     { workspace = "s", display = "BenQ MA270S" },
     { workspace = "u", display = "builtin" },
     { workspace = "i", display = "builtin" },
