@@ -90,11 +90,6 @@ set -g fish_pager_color_prefix cyan
 set -g fish_pager_color_completion normal
 set -g fish_pager_color_description brblue
 
-# Set up utilities.
-atuin init fish | source
-zoxide init fish | source
-starship init fish | source
-
 # pnpm
 set -gx PNPM_HOME /Users/michael/Library/pnpm
 if not string match -q -- $PNPM_HOME $PATH
@@ -108,3 +103,8 @@ source ~/.orbstack/shell/init2.fish 2>/dev/null || :
 
 # Activate mise
 ~/.local/bin/mise activate fish | source
+
+# Set up utilities. Keep this below mise, which puts these tools on PATH.
+atuin init fish | source
+zoxide init fish | source
+starship init fish | source
