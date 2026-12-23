@@ -67,28 +67,50 @@ experimental = true
 "nikitabobko/tap" = "latest"
 
 [bootstrap.packages]
+"brew:acsandmann/tap/rift" = "latest"
+"brew:agent-browser" = "latest"
 "brew:btop" = "latest"
+"brew:croc" = "latest"
 "brew:diff-so-fancy" = "latest"
 "brew:felixkratz/formulae/borders" = "latest"
 "brew:ffmpeg" = "latest"
 "brew:fish" = "latest"
+"brew:getsentry/xcodebuildmcp/xcodebuildmcp" = "latest"
 "brew:git" = "latest"
 "brew:gnupg" = "latest"
 "brew:ical-buddy" = "latest"
 "brew:mas" = "latest"
+"brew:modem-dev/tap/hunk" = "latest"
 "brew:mybuddymichael/tap/sift-things" = "latest"
+"brew:openclaw/tap/peekaboo" = "latest"
+"brew:openjdk@17" = "latest"
 "brew:pngquant" = "latest"
 "brew:prettyping" = "latest"
-"brew:stow" = "latest"
+"brew:swift-format" = "latest"
 "brew:tree" = "latest"
+"brew:webp" = "latest"
 "brew:wget" = "latest"
+"brew:xcbeautify" = "latest"
+"brew:xcodegen" = "latest"
+
+# App Store apps. Sign in to the App Store first. Install Xcode by hand.
+"mas:1569813296" = "latest" # 1Password for Safari
+"mas:1586435171" = "latest" # Actions
+"mas:1037126344" = "latest" # Apple Configurator
+"mas:1438243180" = "latest" # Dark Reader for Safari
+"mas:6740316879" = "latest" # FlutterTimeMenu
+"mas:775737590" = "latest" # iA Writer
+"mas:361285480" = "latest" # Keynote
+"mas:361309726" = "latest" # Pages
+"mas:899247664" = "latest" # TestFlight
+"mas:904280696" = "latest" # Things
+"mas:6745342698" = "latest" # uBlock Origin Lite
 
 # Intentionally not duplicated here:
 # - GUI apps managed by [bootstrap.hooks.post-packages] via `brew install --cask`
 #   because mise's brew-cask backend currently misdetects Homebrew `.metadata`
 #   as extra Caskroom versions and can corrupt app bundles while reconciling.
 # - developer CLIs already managed by [tools] above
-# - MAS apps, until post-Apple-ID bootstrap behavior is proven
 # - unsupported Homebrew cask artifact types in current mise package backend
 # - obsolete sketchybar state
 
