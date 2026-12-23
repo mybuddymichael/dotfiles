@@ -29,5 +29,110 @@ yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
 zoxide = "latest"
 
 [settings]
+dotfiles.root = "~/dotfiles"
 idiomatic_version_file_enable_tools = ["node"]
 experimental = true
+
+# Use full source paths. Relative ones resolve from ~/.config/mise, not the repo.
+[dotfiles]
+"~/.agents" = { source = "~/dotfiles/agents", mode = "symlink" }
+"~/.claude" = { source = "~/dotfiles/claude", mode = "symlink" }
+"~/.claude-work/CLAUDE.md" = { source = "~/dotfiles/agents/AGENTS.md", mode = "symlink" }
+"~/.codex-personal/AGENTS.md" = { source = "~/dotfiles/agents/AGENTS.md", mode = "symlink" }
+"~/.codex-personal/config.toml" = { source = "~/dotfiles/codex/personal/config.toml", mode = "symlink" }
+"~/.codex-work/AGENTS.md" = { source = "~/dotfiles/agents/AGENTS.md", mode = "symlink" }
+"~/.codex-work/config.toml" = { source = "~/dotfiles/codex/work/config.toml", mode = "symlink" }
+"~/.config/amp/settings.json" = { source = "~/dotfiles/amp/settings.json", mode = "symlink" }
+"~/.config/atuin/config.toml" = { source = "~/dotfiles/atuin/config.toml", mode = "symlink" }
+"~/.config/borders" = { source = "~/dotfiles/borders", mode = "symlink" }
+"~/.config/btop" = { source = "~/dotfiles/btop", mode = "symlink-each" }
+"~/.config/dinky/dinky.toml" = { source = "~/dotfiles/dinky/dinky.toml", mode = "symlink" }
+"~/.config/fish" = { source = "~/dotfiles/fish", mode = "symlink" }
+"~/.config/gh/config.yml" = { source = "~/dotfiles/gh/config.yml", mode = "symlink" }
+"~/.config/git" = { source = "~/dotfiles/git", mode = "symlink" }
+"~/.config/herdr/config.toml" = { source = "~/dotfiles/herdr/config.toml", mode = "symlink" }
+"~/.config/hunk/config.toml" = { source = "~/dotfiles/hunk/config.toml", mode = "symlink" }
+"~/.config/jj" = { source = "~/dotfiles/jj", mode = "symlink" }
+"~/.config/jjui" = { source = "~/dotfiles/jjui", mode = "symlink" }
+"~/.config/mcp" = { source = "~/dotfiles/mcp", mode = "symlink-each" }
+"~/.config/nvim" = { source = "~/dotfiles/nvim", mode = "symlink" }
+"~/.config/rift/config.toml" = { source = "~/dotfiles/rift/config.toml", mode = "symlink" }
+"~/.config/starship.toml" = { source = "~/dotfiles/starship.toml", mode = "symlink" }
+"~/.config/tide/config" = { source = "~/dotfiles/tide/config", mode = "symlink" }
+"~/.hammerspoon" = { source = "~/dotfiles/hammerspoon", mode = "symlink" }
+
+[bootstrap.brew.taps]
+"felixkratz/formulae" = "latest"
+"mybuddymichael/tap" = "latest"
+"nikitabobko/tap" = "latest"
+
+[bootstrap.packages]
+"brew:btop" = "latest"
+"brew:diff-so-fancy" = "latest"
+"brew:felixkratz/formulae/borders" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:fish" = "latest"
+"brew:git" = "latest"
+"brew:gnupg" = "latest"
+"brew:ical-buddy" = "latest"
+"brew:mas" = "latest"
+"brew:mybuddymichael/tap/sift-things" = "latest"
+"brew:pngquant" = "latest"
+"brew:prettyping" = "latest"
+"brew:stow" = "latest"
+"brew:tree" = "latest"
+"brew:wget" = "latest"
+
+# Intentionally not duplicated here:
+# - GUI apps managed by [bootstrap.hooks.post-packages] via `brew install --cask`
+#   because mise's brew-cask backend currently misdetects Homebrew `.metadata`
+#   as extra Caskroom versions and can corrupt app bundles while reconciling.
+# - developer CLIs already managed by [tools] above
+# - MAS apps, until post-Apple-ID bootstrap behavior is proven
+# - unsupported Homebrew cask artifact types in current mise package backend
+# - obsolete sketchybar state
+
+# [bootstrap.hooks.post-packages]
+# run = '''
+# HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask \
+#   1password \
+#   arc \
+#   audio-hijack \
+#   batfi \
+#   chatgpt \
+#   claude \
+#   cleanshot \
+#   figma \
+#   granola \
+#   jordanbaird-ice \
+#   keyboard-maestro \
+#   leader-key \
+#   loopback \
+#   netnewswire \
+#   raycast \
+#   screen-studio \
+#   signal \
+#   spotify
+# '''
+
+[bootstrap.user]
+login_shell = "/opt/homebrew/bin/fish"
+
+[bootstrap.settings.macos.dock]
+orientation = "left"
+autohide = true
+show_recents = false
+
+[bootstrap.settings.macos.defaults]
+# false means "Displays have separate Spaces" is on, which Rift requires.
+"com.apple.spaces" = { spans-displays = false }
+# tilesize is here because macOS stores it as a float; dock.tilesize only takes an integer.
+"com.apple.dock" = { expose-group-apps = true, autohide-time-modifier = 0.0, tilesize = 99.0 }
+"NSGlobalDomain" = { AppleKeyboardUIMode = 2, ApplePressAndHoldEnabled = false, AppleShowScrollBars = "WhenScrolling" }
+
+[bootstrap.hooks.post-defaults]
+run = "killall Dock || true; killall SystemUIServer || true"
+
+# Homebrew's service runs borders. Start it only when no copy is running.
+[bootstrap.hooks.final]
+run = "pgrep -x borders >/dev/null || /opt/homebrew/bin/brew services start felixkratz/formulae/borders"
