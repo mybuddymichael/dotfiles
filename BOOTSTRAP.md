@@ -47,7 +47,7 @@ If mise stops because a file already exists where a dotfile link belongs, move t
    ssh -T git@github.com
    jj git init --colocate
    ```
-4. Install Xcode, and any app that isn't in `mise/config.toml` or `Brewfile.cask`, by hand.
+4. Install these by hand: Xcode, Elyx, Factorio, SF Symbols beta, and Supercut.
 
 Commits are signed through 1Password with the key in `git/config` and `jj/config.toml`. To use a different key on one Mac, set `user.signingkey` in `~/.gitconfig` and `signing.key` in `~/.jjconfig.toml`. Neither file is in this repo.
 
