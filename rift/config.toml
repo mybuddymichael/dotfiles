@@ -56,7 +56,6 @@ vertical = 16
 # left = 12
 # bottom = 12
 # right = 12
-# The AeroSpace `pad` fish function still targets AeroSpace, not these gaps.
 
 [settings.ui.stack_line]
 # Use accordion-style exposed window edges without Rift's additional tab bar.

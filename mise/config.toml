@@ -65,7 +65,6 @@ experimental = true
 [bootstrap.brew.taps]
 "felixkratz/formulae" = "latest"
 "mybuddymichael/tap" = "latest"
-"nikitabobko/tap" = "latest"
 
 [bootstrap.packages]
 "brew:acsandmann/tap/rift" = "latest"
