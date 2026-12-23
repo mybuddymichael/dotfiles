@@ -2,11 +2,11 @@
 
 `mise bootstrap` sets up the Mac from [`mise/config.toml`](mise/config.toml). It installs the tools, Homebrew packages, App Store apps, and casks, links the dotfiles, and applies the macOS settings and login shell.
 
-This has only been dry-run tested, on a Mac that was already set up. Expect to fix something the first time you run it on a clean Mac.
+It needs mise 2026.12.15 or later. Older versions fail to build some Homebrew packages from source.
 
 ## Before you start
 
-1. Sign in to iCloud and the App Store.
+1. Sign in to iCloud and the App Store. If you skip this, mise opens a sign-in window for each App Store app and then stops before it links the dotfiles.
 2. Install Homebrew. Its installer also installs the Xcode Command Line Tools.
    ```bash
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"

@@ -9,6 +9,7 @@ fd = "latest"
 fzf = "latest"
 gh = "latest"
 git-cliff = "latest"
+"github:openclaw/Peekaboo" = "latest"
 go = "latest"
 gofumpt = "latest"
 golangci-lint = "latest"
@@ -17,7 +18,8 @@ jj = "latest"
 jjui = "latest"
 neovim = "latest"
 node = "latest"
-"npm:@tobilu/qmd" = "latest"
+# stdout-update 4.1.2 was published without provenance, which mise blocks. Its code matches 4.1.1.
+"npm:@tobilu/qmd" = { version = "latest", trust_policy_excludes = ["stdout-update@4.1.2"] }
 oxipng = "latest"
 pnpm = "latest"
 ripgrep = "latest"
@@ -62,10 +64,6 @@ experimental = true
 "~/.hushlogin" = { source = "~/dotfiles/.hushlogin", mode = "symlink" }
 "~/raycast-scripts" = { source = "~/dotfiles/raycast-scripts", mode = "symlink" }
 
-[bootstrap.brew.taps]
-"felixkratz/formulae" = "latest"
-"mybuddymichael/tap" = "latest"
-
 [bootstrap.packages]
 "brew:acsandmann/tap/rift" = "latest"
 "brew:agent-browser" = "latest"
@@ -82,7 +80,6 @@ experimental = true
 "brew:mas" = "latest"
 "brew:modem-dev/tap/hunk" = "latest"
 "brew:mybuddymichael/tap/sift-things" = "latest"
-"brew:openclaw/tap/peekaboo" = "latest"
 "brew:openjdk@17" = "latest"
 "brew:pngquant" = "latest"
 "brew:prettyping" = "latest"
@@ -124,12 +121,14 @@ show_recents = false
 [bootstrap.hooks.post-defaults]
 run = "killall Dock || true; killall SystemUIServer || true"
 
-# Homebrew's service runs borders. Start it only when no copy is running.
-[bootstrap.hooks.final]
-run = "pgrep -x borders >/dev/null || /opt/homebrew/bin/brew services start felixkratz/formulae/borders"
+# Runs borders at login and restarts it if it crashes. Don't also start Homebrew's borders service.
+[bootstrap.services.borders]
+scope = "user"
+command = "/opt/homebrew/bin/borders"
+environment = { PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin", LANG = "en_US.UTF-8" }
 
 # Runs on every `mise bootstrap`, so each step must be safe to repeat.
-# Homebrew installs the casks, because installing them with mise is untested here.
+# Homebrew installs the casks, so `brew upgrade` keeps them up to date.
 [tasks.bootstrap]
 description = "Copy color profiles and install the apps in Brewfile.cask"
 run = [
