@@ -59,6 +59,8 @@ experimental = true
 "~/.config/starship.toml" = { source = "~/dotfiles/starship.toml", mode = "symlink" }
 "~/.config/tide/config" = { source = "~/dotfiles/tide/config", mode = "symlink" }
 "~/.hammerspoon" = { source = "~/dotfiles/hammerspoon", mode = "symlink" }
+"~/.hushlogin" = { source = "~/dotfiles/.hushlogin", mode = "symlink" }
+"~/raycast-scripts" = { source = "~/dotfiles/raycast-scripts", mode = "symlink" }
 
 [bootstrap.brew.taps]
 "felixkratz/formulae" = "latest"
@@ -105,37 +107,6 @@ experimental = true
 "mas:904280696" = "latest" # Things
 "mas:6745342698" = "latest" # uBlock Origin Lite
 
-# Intentionally not duplicated here:
-# - GUI apps managed by [bootstrap.hooks.post-packages] via `brew install --cask`
-#   because mise's brew-cask backend currently misdetects Homebrew `.metadata`
-#   as extra Caskroom versions and can corrupt app bundles while reconciling.
-# - developer CLIs already managed by [tools] above
-# - unsupported Homebrew cask artifact types in current mise package backend
-# - obsolete sketchybar state
-
-# [bootstrap.hooks.post-packages]
-# run = '''
-# HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask \
-#   1password \
-#   arc \
-#   audio-hijack \
-#   batfi \
-#   chatgpt \
-#   claude \
-#   cleanshot \
-#   figma \
-#   granola \
-#   jordanbaird-ice \
-#   keyboard-maestro \
-#   leader-key \
-#   loopback \
-#   netnewswire \
-#   raycast \
-#   screen-studio \
-#   signal \
-#   spotify
-# '''
-
 [bootstrap.user]
 login_shell = "/opt/homebrew/bin/fish"
 
@@ -157,3 +128,19 @@ run = "killall Dock || true; killall SystemUIServer || true"
 # Homebrew's service runs borders. Start it only when no copy is running.
 [bootstrap.hooks.final]
 run = "pgrep -x borders >/dev/null || /opt/homebrew/bin/brew services start felixkratz/formulae/borders"
+
+# Runs on every `mise bootstrap`, so each step must be safe to repeat.
+# Homebrew installs the casks, because installing them with mise is untested here.
+[tasks.bootstrap]
+description = "Copy color profiles and install the apps in Brewfile.cask"
+run = [
+  '''
+  src="$HOME/Documents/color profiles"
+  dest="$HOME/Library/ColorSync/Profiles"
+  if [ -d "$src" ]; then
+    mkdir -p "$dest"
+    rsync -r --ignore-existing "$src/" "$dest/"
+  fi
+  ''',
+  '/opt/homebrew/bin/brew bundle --file "$HOME/dotfiles/Brewfile.cask" --no-upgrade',
+]

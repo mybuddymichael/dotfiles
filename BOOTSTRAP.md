@@ -1,94 +1,65 @@
-# New Mac Bootstrap
+# Set up a new Mac
 
-This repo uses `gnu-stow` for dotfile linking and `brew bundle` for package installs.
+`mise bootstrap` sets up the Mac from [`mise/config.toml`](mise/config.toml). It installs the tools, Homebrew packages, App Store apps, and casks, links the dotfiles, and applies the macOS settings and login shell.
 
-## Order Of Operations
+This has only been dry-run tested, on a Mac that was already set up. Expect to fix something the first time you run it on a clean Mac.
 
-1. Install Xcode Command Line Tools first:
+## Before you start
+
+1. Sign in to iCloud and the App Store.
+2. Install Homebrew. Its installer also installs the Xcode Command Line Tools.
+   ```bash
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   eval "$(/opt/homebrew/bin/brew shellenv)"
+   ```
+3. Install `mas`, which mise uses to install App Store apps.
+   ```bash
+   brew install mas
+   ```
+4. Install mise.
+   ```bash
+   curl -fsSL https://mise.run | sh
+   export PATH="$HOME/.local/bin:$PATH"
+   ```
+
+## Run it
+
 ```bash
-xcode-select --install
+mise bootstrap --from https://github.com/mybuddymichael/dotfiles --from-dir ~/dotfiles --config-dir mise
 ```
 
-2. Confirm `git` is available (this also triggers CLT prompt on a clean Mac):
+This clones the repo to `~/dotfiles` and links `~/.config/mise` to `~/dotfiles/mise`. If a step fails, fix it and run the command again. Finished steps are skipped or safe to repeat.
+
+If mise stops because a file already exists where a dotfile link belongs, move that file away and run the command again.
+
+## Afterwards
+
+1. Open a new terminal, so fish and the new tools load.
+2. Sign in to 1Password and turn on its SSH agent under Settings > Developer. Add the agent to `~/.ssh/config`:
+   ```
+   Host *
+     IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+   ```
+3. Switch the repo to SSH and set up `jj`.
+   ```bash
+   cd ~/dotfiles
+   git remote set-url origin git@github.com:mybuddymichael/dotfiles.git
+   ssh -T git@github.com
+   jj git init --colocate
+   ```
+4. Install Xcode, and any app that isn't in `mise/config.toml` or `Brewfile.cask`, by hand.
+
+Commits are signed through 1Password with the key in `git/config` and `jj/config.toml`. To use a different key on one Mac, set `user.signingkey` in `~/.gitconfig` and `signing.key` in `~/.jjconfig.toml`. Neither file is in this repo.
+
+## Later changes
+
+Add tools, packages, App Store apps, dotfile links, and macOS settings to `mise/config.toml`. Add casks to `Brewfile.cask`. Then preview and apply:
+
 ```bash
-git --version
+mise bootstrap --dry-run
+mise bootstrap
 ```
 
-3. In 1Password, create or choose one SSH key for this machine.
+To pull the latest commit and apply it, run `mise bootstrap --update`.
 
-4. Add the key's public key to GitHub (SSH keys), then verify SSH auth:
-```bash
-ssh -T git@github.com
-```
-
-5. Clone this repo over SSH:
-```bash
-git clone git@github.com:<your-user>/<your-dotfiles-repo>.git ~/dotfiles
-cd ~/dotfiles
-```
-
-6. Run the first-run workflow:
-```bash
-./install.sh first-run
-```
-
-7. Configure this machine's SSH signing key in local (non-stowed) config:
-```bash
-git config --file ~/.gitconfig user.signingkey "ssh-ed25519 AAAA..."
-${EDITOR:-vi} ~/.jjconfig.toml
-```
-Add this in `~/.jjconfig.toml`:
-```toml
-[signing]
-key = "ssh-ed25519 AAAA..."
-```
-`~/.jjconfig.toml` is machine-local and not stowed from this repo, so this key stays uncommitted.
-Until this step is complete, `jj` commands can fail with `Signing key required`.
-
-8. Verify signing key configuration:
-```bash
-git config --file ~/.gitconfig --get user.signingkey
-jj config get signing.key
-```
-
-9. Sign in to Apple ID / App Store.
-
-10. Run App Store installs:
-```bash
-./install.sh post-apple-id
-```
-
-## What Each Workflow Does
-
-- `first-run`:
-  - Checks/install trigger for Xcode CLT
-  - Installs Homebrew (if missing)
-  - Runs `brew bundle` with `Brewfile` and `Brewfile.cask`
-  - Stows dotfiles into `$HOME`
-  - Applies macOS defaults
-  - Configures fish as the default shell
-  - Copies color profiles from `~/Documents/color profiles` if present
-- `post-apple-id`:
-  - Runs `brew bundle` with `Brewfile.mas`
-
-## Useful Flags
-
-- Preview without making changes:
-```bash
-./install.sh first-run --dry-run
-```
-- Adopt pre-existing files into stow ownership:
-```bash
-./install.sh first-run --adopt
-```
-
-## Notes
-
-- Use one SSH key per machine. Personal and work can use different keys.
-- Use that same machine key for both GitHub SSH auth and commit signing.
-- Signing keys are intentionally machine-local (`~/.gitconfig` and `~/.jjconfig.toml`) and not tracked in this repo.
-- Factorio setup is intentionally excluded.
-- Color profile source can be overridden:
-```bash
-COLOR_PROFILES_SOURCE_DIR="$HOME/path/to/profiles" ./install.sh first-run
-```
+Color profiles in `~/Documents/color profiles` are copied to `~/Library/ColorSync/Profiles`. Existing profiles are never overwritten.
