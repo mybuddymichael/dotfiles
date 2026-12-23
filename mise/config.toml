@@ -46,7 +46,6 @@ experimental = true
 "~/.config/atuin/config.toml" = { source = "~/dotfiles/atuin/config.toml", mode = "symlink" }
 "~/.config/borders" = { source = "~/dotfiles/borders", mode = "symlink" }
 "~/.config/btop" = { source = "~/dotfiles/btop", mode = "symlink-each" }
-"~/.config/dinky/dinky.toml" = { source = "~/dotfiles/dinky/dinky.toml", mode = "symlink" }
 "~/.config/fish" = { source = "~/dotfiles/fish", mode = "symlink" }
 "~/.config/gh/config.yml" = { source = "~/dotfiles/gh/config.yml", mode = "symlink" }
 "~/.config/git" = { source = "~/dotfiles/git", mode = "symlink" }
