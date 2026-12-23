@@ -60,6 +60,28 @@ mise bootstrap --dry-run
 mise bootstrap
 ```
 
-To pull the latest commit and apply it, run `mise bootstrap --update`.
+To use changes pushed from another Mac, commit your own changes first, then pull and apply:
+
+```bash
+cd ~/dotfiles
+jj git fetch
+jj new master
+mise bootstrap
+```
+
+## Keep everything updated
+
+See what's outdated, then update it:
+
+```bash
+mise outdated; brew outdated; mas outdated
+mise run update
+```
+
+This updates mise, the tools, everything Homebrew installed, and the App Store apps in `mise/config.toml`. Save your work first, because Homebrew quits some apps to update them. It can also move an app to a new major version, so check `brew outdated` for apps with paid upgrades. Some installers ask for your password. If a step fails, fix it and run the command again.
+
+Restart Rift afterwards if it was updated. Update Xcode and the apps you installed by hand yourself.
+
+## Color profiles
 
 Color profiles in `~/Documents/color profiles` are copied to `~/Library/ColorSync/Profiles`. Existing profiles are never overwritten.

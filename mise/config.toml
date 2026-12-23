@@ -142,3 +142,16 @@ run = [
   ''',
   '/opt/homebrew/bin/brew bundle --file "$HOME/dotfiles/Brewfile.cask" --no-upgrade',
 ]
+
+# Update everything with `mise run update`. The last step covers App Store apps and
+# any Homebrew packages that only mise manages.
+[tasks.update]
+description = "Update mise, tools, Homebrew packages, casks, and App Store apps"
+dir = "{{ env.HOME }}"
+raw = true
+run = [
+  "mise self-update --yes",
+  "mise upgrade --yes",
+  "/opt/homebrew/bin/brew upgrade",
+  "mise bootstrap packages upgrade --yes",
+]
