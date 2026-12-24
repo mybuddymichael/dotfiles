@@ -25,11 +25,9 @@ ta = [
 # Everything that is a descendent of the commit that we branched off of trunk, including remote bookmarks.
 tar = ["log", "-r", "heads(::trunk() & ::@)::"]
 
-[git]
-sign-on-push = true
-
 [revsets]
 bookmark-advance-to = "@-"
+git-sign-on-push = "~signed() & mine()"
 
 [templates]
 log = 'builtin_log_oneline'
